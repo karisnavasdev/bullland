@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BULL AND PUMP 🐂⚽ | Rowing Into The Next Round</title>
+  <meta name="description" content="BULL AND PUMP — the only token where Haaland wears horns AND rows to the knockout stage. CA: bullandpump">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-bright: #f5d76e;
+      --gold-dark: #9a7b1a;
+      --black: #0a0a0a;
+      --pitch: #1a3d1a;
+      --white: #f5f5f0;
+      --red: #c41e3a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* floating footballs */
+    .ball {
+      position: fixed;
+      font-size: 1.5rem;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatBall 8s ease-in-out infinite;
+    }
+    @keyframes floatBall {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(180deg); }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--gold);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .nav-brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .nav-brand span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      color: var(--gold-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-bright); }
+
+    .nav-cta {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: var(--black);
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 6px 30px rgba(212, 175, 55, 0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-bright);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .btn-big {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      font-size: 1.25rem;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      margin-top: 64px;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-banner {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(10, 10, 10, 0.7) 80%,
+        var(--black) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem 1.5rem 3rem;
+      margin-top: -4rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      letter-spacing: 4px;
+      line-height: 0.95;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      color: #ccc;
+      max-width: 600px;
+      margin: 1rem auto 1.5rem;
+      line-height: 1.6;
+    }
+
+    .hero-sub em {
+      color: var(--gold-bright);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* CA BOX */
+    .ca-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 2px dashed var(--gold);
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .ca-box:hover { background: rgba(212, 175, 55, 0.2); }
+
+    .ca-label {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .ca-value { color: var(--gold-bright); word-break: break-all; }
+
+    .copy-hint {
+      font-size: 0.7rem;
+      color: #888;
+      margin-top: 0.5rem;
+    }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      letter-spacing: 3px;
+      color: var(--gold-bright);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-img {
+      width: 100%;
+      border-radius: 16px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+    }
+
+    .about-text p {
+      line-height: 1.8;
+      color: #ccc;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .about-text strong { color: var(--gold-bright); }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(10,10,10,0.8));
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin-top: 0.25rem;
+    }
+
+    /* HOW TO BUY */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .step:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-emoji { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+    .step h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: var(--gold-bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .step p { color: #aaa; font-size: 0.9rem; line-height: 1.6; }
+
+    .buy-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* TOKENOMICS */
+    .tokenomics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .token-card {
+      background: linear-gradient(160deg, #1a1a1a, #0d0d0d);
+      border: 2px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .token-card.highlight {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(212,175,55,0.12), #0d0d0d);
+    }
+
+    .token-pct {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .token-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+      margin: 0.5rem 0;
+      color: var(--white);
+    }
+
+    .token-desc { color: #777; font-size: 0.8rem; line-height: 1.5; }
+
+    .pie-funny {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(196, 30, 58, 0.1);
+      border: 1px dashed var(--red);
+      border-radius: 12px;
+      color: #ccc;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* SOCIAL */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--white);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .social-icon { font-size: 2rem; }
+
+    .social-info h4 {
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .social-info p { color: #888; font-size: 0.85rem; }
+
+    .tweet-embed {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    .tweet-embed blockquote { margin: 0 auto; }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.6rem 0;
+      overflow: hidden;
+      border-top: 2px solid var(--gold-dark);
+      border-bottom: 2px solid var(--gold-dark);
+    }
+
+    .marquee {
+      display: flex;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      padding: 0 2rem;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid #222;
+      color: #555;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    footer strong { color: var(--gold); }
+
+    .disclaimer {
+      max-width: 600px;
+      margin: 1rem auto 0;
+      font-size: 0.7rem;
+      color: #444;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      z-index: 9999;
+      transition: transform 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .social-grid { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .hero-content { margin-top: -2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating footballs -->
+  <div class="ball" style="top:15%;left:5%;animation-delay:0s">⚽</div>
+  <div class="ball" style="top:40%;right:8%;animation-delay:2s">🐂</div>
+  <div class="ball" style="top:70%;left:12%;animation-delay:4s">⚽</div>
+  <div class="ball" style="top:25%;right:20%;animation-delay:1s">🏆</div>
+  <div class="ball" style="top:85%;right:15%;animation-delay:3s">🚣</div>
+
+  <nav>
+    <a href="#" class="nav-brand">
+      <img src="logo.jpg" alt="Bull Haaland Logo">
+      <span>BULL AND PUMP</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#how-to-buy">How to Buy</a></li>
+      <li><a href="#tokenomics">Tokenomics</a></li>
+      <li><a href="#social">Social</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://pump.fun/coin/bullandpump" target="_blank" rel="noopener" class="btn btn-gold">Buy Now</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <img src="1500x500.jpg" alt="BULL AND PUMP Banner" class="hero-banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🚣 FIFA Approved* Rowing Energy</div>
+      <h1>BULL AND PUMP</h1>
+      <p class="hero-sub">
+        The only memecoin where a <em>bull-horned Viking Haaland</em> rows straight into the knockout round.
+        No tactics. No defense. Just horns, goals, and pure pump energy. 🐂⚽
+      </p>
+      <div class="hero-buttons">
+        <a href="https://pump.fun/coin/bullandpump" target="_blank" rel="noopener" class="btn btn-gold btn-big">🚀 Buy Now</a>
+        <a href="https://dexscreener.com/solana/bullandpump" target="_blank" rel="noopener" class="btn btn-outline btn-big">📈 Dexscreener</a>
+        <a href="https://x.com/HaalandBull" target="_blank" rel="noopener" class="btn btn-outline btn-big">🐦 Twitter</a>
+      </div>
+      <div class="ca-box" id="caBox" title="Click to copy">
+        <span class="ca-label">CA</span>
+        <span class="ca-value" id="caValue">bullandpump</span>
+        <span>📋</span>
+      </div>
+      <p class="copy-hint">click to copy contract address</p>
+    </div>
+  </header>
+
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span>🐂 BULL AND PUMP 🐂 ROWING INTO THE NEXT ROUND 🚣 HORNS UP GOALS UP ⚽ NOT FINANCIAL ADVICE JUST FOOTBALL ADVICE 🏆</span>
+      <span>🐂 BULL AND PUMP 🐂 ROWING INTO THE NEXT ROUND 🚣 HORNS UP GOALS UP ⚽ NOT FINANCIAL ADVICE JUST FOOTBALL ADVICE 🏆</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">🐂 About The Bull</h2>
+    <p class="section-subtitle">Born in the stadium. Raised by the pump. Blessed by FIFA's rowing tweet.</p>
+    <div class="about-grid">
+      <img src="logo.jpg" alt="Bull Haaland" class="about-img">
+      <div class="about-text">
+        <p>
+          <strong>BULL AND PUMP</strong> is what happens when Erling Haaland puts on a Viking helmet with bull horns,
+          sees Norway qualify, and decides the entire crypto market needs more <em>rowing energy</em>.
+        </p>
+        <p>
+          FIFA literally tweeted <strong>"Rowing into the next round 🚣"</strong> and we took that personally.
+          This isn't a roadmap — it's a <strong>row-map</strong>. Every oar stroke = one more green candle.
+          Every horn = one more goal. Every pump = inevitable.
+        </p>
+        <p>
+          We're not building a protocol. We're building a <strong>movement</strong> of bulls who watch football,
+          miss sitters, and still believe. The CA is <strong>bullandpump</strong> because subtlety died
+          when Haaland put horns on his head.
+        </p>
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-num">9</div>
+            <div class="stat-label">Haaland's Number</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">🐂</div>
+            <div class="stat-label">Horn Count</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Rowing Rounds</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-to-buy">
+    <h2 class="section-title">⚽ How To Buy</h2>
+    <p class="section-subtitle">Easier than scoring against a low block. Harder than Haaland smiling.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-emoji">👛</div>
+        <h3>Get a Wallet</h3>
+        <p>Download Phantom or Solflare. Import your seed phrase. Don't share it with anyone — not even Haaland's barber.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-emoji">💰</div>
+        <h3>Load SOL</h3>
+        <p>Buy SOL on an exchange and send it to your wallet. Think of it as transfer fee for signing a bull.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-emoji">📋</div>
+        <h3>Copy the CA</h3>
+        <p>Copy <strong>bullandpump</strong> from above. Triple check it. Paste it like you're pasting a through ball.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-emoji">🚀</div>
+        <h3>Hit Buy Now</h3>
+        <p>Click Buy Now, swap your SOL, and welcome to the bull pen. Horns optional. Pump mandatory.</p>
+      </div>
+    </div>
+    <div class="buy-cta">
+      <a href="https://pump.fun/coin/bullandpump" target="_blank" rel="noopener" class="btn btn-gold btn-big">🐂 Buy BULL AND PUMP Now</a>
+      <br><br>
+      <a href="https://dexscreener.com/solana/bullandpump" target="_blank" rel="noopener" class="btn btn-outline">📊 View Chart on Dexscreener</a>
+    </div>
+  </section>
+
+  <section id="tokenomics">
+    <h2 class="section-title">📊 Tokenomics</h2>
+    <p class="section-subtitle">Scientifically designed by a bull wearing a football kit. Peer-reviewed by the timeline.</p>
+    <div class="tokenomics-grid">
+      <div class="token-card highlight">
+        <div class="token-pct">100%</div>
+        <div class="token-label">Community</div>
+        <div class="token-desc">No team tokens. No VCs. Just bulls rowing together like FIFA intended.</div>
+      </div>
+      <div class="token-card">
+        <div class="token-pct">0%</div>
+        <div class="token-label">Tax</div>
+        <div class="token-desc">We don't tax your pumps. FIFA already taxes our emotions enough.</div>
+      </div>
+      <div class="token-card">
+        <div class="token-pct">0%</div>
+        <div class="token-label">Dev Wallet</div>
+        <div class="token-desc">Dev is busy rowing. Hasn't touched the wallet since kickoff.</div>
+      </div>
+      <div class="token-card">
+        <div class="token-pct">9</div>
+        <div class="token-label">Sacred Number</div>
+        <div class="token-desc">Haaland's number. Our lucky charm. Our entire strategy.</div>
+      </div>
+    </div>
+    <div class="pie-funny">
+      🥧 <strong>The Pie Chart:</strong> 60% pure bull energy · 30% football chaos · 10% rowing into the next round ·
+      0% financial advice · 100% memes · LP burned harder than a defender trying to mark Haaland ·
+      Contract renounced because we row, we don't look back 🚣
+    </div>
+  </section>
+
+  <section id="social">
+    <h2 class="section-title">🌐 Social</h2>
+    <p class="section-subtitle">Follow the bull. Embed the prophecy. Row with the community.</p>
+    <div class="social-grid">
+      <div class="social-links">
+        <a href="https://x.com/HaalandBull" target="_blank" rel="noopener" class="social-link">
+          <span class="social-icon">🐦</span>
+          <div class="social-info">
+            <h4>@HaalandBull</h4>
+            <p>Official Bull Haaland Twitter — rowing updates & horn alerts</p>
+          </div>
+        </a>
+        <a href="https://pump.fun/coin/bullandpump" target="_blank" rel="noopener" class="social-link">
+          <span class="social-icon">🚀</span>
+          <div class="social-info">
+            <h4>Buy on Pump.fun</h4>
+            <p>Swap SOL for BULL AND PUMP instantly</p>
+          </div>
+        </a>
+        <a href="https://dexscreener.com/solana/bullandpump" target="_blank" rel="noopener" class="social-link">
+          <span class="social-icon">📈</span>
+          <div class="social-info">
+            <h4>Dexscreener Chart</h4>
+            <p>Watch the pump in real-time. Green candles = goals.</p>
+          </div>
+        </a>
+        <a href="https://bullhaaland.cc" target="_blank" rel="noopener" class="social-link">
+          <span class="social-icon">🌐</span>
+          <div class="social-info">
+            <h4>bullhaaland.cc</h4>
+            <p>The bull's official domain. Horns included.</p>
+          </div>
+        </a>
+      </div>
+      <div class="tweet-embed">
+        <blockquote class="twitter-tweet" data-theme="dark">
+          <p lang="en" dir="ltr">
+            Rowing into the next round 🚣
+            <a href="https://twitter.com/hashtag/FIFAWorldCup?src=hash&amp;ref_src=twsrc%5Etfw">#FIFAWorldCup</a>
+            <a href="https://t.co/ht6Oq7ASwr">https://t.co/ht6Oq7ASwr</a>
+          </p>
+          &mdash; FIFA World Cup (@FIFAWorldCup)
+          <a href="https://x.com/FIFAWorldCup/status/2072039159473082784">June 30, 2026</a>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>BULL AND PUMP</strong> 🐂⚽ — Rowing into the next round since June 2026</p>
+    <p>CA: <strong>bullandpump</strong> · Twitter: <a href="https://x.com/HaalandBull" style="color:var(--gold)">@HaalandBull</a></p>
+    <p class="disclaimer">
+      *Not actually FIFA approved. This is a memecoin. You can lose money faster than Haaland scores hat-tricks.
+      Do your own research. We're just bulls with horns and dreams. NFA. DYOR. ROW. 🚣
+    </p>
+  </footer>
+
+  <div class="toast" id="toast">✅ CA Copied! Now go row 🚣</div>
+
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+  <script>
+    const caBox = document.getElementById('caBox');
+    const toast = document.getElementById('toast');
+    const CA = 'bullandpump';
+
+    caBox.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CA);
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      } catch {
+        const el = document.createElement('textarea');
+        el.value = CA;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+    });
+
+    // Konami-style easter egg: type BULL
+    let keys = '';
+    document.addEventListener('keydown', e => {
+      keys += e.key.toUpperCase();
+      if (keys.includes('BULL')) {
+        keys = '';
+        document.body.style.animation = 'none';
+        const horns = document.createElement('div');
+        horns.innerHTML = '🐂🐂🐂 ROW ROW ROW 🚣🚣🚣';
+        horns.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2rem;font-family:Bebas Neue,sans-serif;color:#f5d76e;z-index:99999;animation:fadeOut 2s forwards;text-align:center;';
+        document.body.appendChild(horns);
+        setTimeout(() => horns.remove(), 2000);
+      }
+      if (keys.length > 10) keys = keys.slice(-10);
+    });
+
+    const style = document.createElement('style');
+    style.textContent = '@keyframes fadeOut{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%) scale(1.5)}}';
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
