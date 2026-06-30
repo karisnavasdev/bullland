@@ -4,20 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BULL AND PUMP 🐂⚽ | Rowing Into The Next Round</title>
-  <meta name="description" content="BULL AND PUMP — the only token where Haaland wears horns AND rows to the knockout stage. CA: bullandpump">
+  <meta name="description" content="BULL AND PUMP — the only token where Haaland wears horns AND rows to the knockout stage. CA: hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump">
   <link rel="icon" href="logo.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #d4af37;
-      --gold-bright: #f5d76e;
-      --gold-dark: #9a7b1a;
-      --black: #0a0a0a;
-      --pitch: #1a3d1a;
-      --white: #f5f5f0;
-      --red: #c41e3a;
+      --gold: #ffb800;
+      --gold-bright: #ffd000;
+      --orange: #ff6b35;
+      --green: #2ecc71;
+      --green-dark: #1a9e52;
+      --sky: #4ecdc4;
+      --pink: #ff6b9d;
+      --purple: #a855f7;
+      --bg: #fff9e6;
+      --bg-green: #e8fbe8;
+      --bg-sky: #e0f7fa;
+      --text: #1a1a2e;
+      --white: #ffffff;
+      --red: #e63946;
+      --shadow: 4px 4px 0 #1a1a2e;
+      --shadow-sm: 3px 3px 0 #1a1a2e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,24 +34,37 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: var(--black);
-      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 184, 0, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(78, 205, 196, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 107, 157, 0.15) 0%, transparent 50%);
+      color: var(--text);
       overflow-x: hidden;
     }
 
-    /* floating footballs */
     .ball {
       position: fixed;
-      font-size: 1.5rem;
-      opacity: 0.15;
+      font-size: 2rem;
+      opacity: 0.5;
       pointer-events: none;
       z-index: 0;
-      animation: floatBall 8s ease-in-out infinite;
+      animation: floatBall 6s ease-in-out infinite;
     }
     @keyframes floatBall {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-30px) rotate(180deg); }
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-40px) rotate(20deg) scale(1.2); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
     }
 
     nav {
@@ -50,10 +72,10 @@
       top: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid var(--gold);
-      padding: 0.75rem 1.5rem;
+      background: var(--white);
+      border-bottom: 4px solid var(--text);
+      box-shadow: 0 4px 0 var(--gold);
+      padding: 0.6rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,45 +87,46 @@
       align-items: center;
       gap: 0.75rem;
       text-decoration: none;
-      color: var(--white);
+      color: var(--text);
     }
 
     .nav-brand img {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      border: 2px solid var(--gold);
+      border: 3px solid var(--text);
       object-fit: cover;
+      animation: wiggle 3s ease-in-out infinite;
     }
 
     .nav-brand span {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
+      font-family: 'Bangers', cursive;
+      font-size: 1.75rem;
       letter-spacing: 2px;
-      color: var(--gold-bright);
+      color: var(--orange);
+      -webkit-text-stroke: 1px var(--text);
+      text-shadow: 2px 2px 0 var(--gold);
     }
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: var(--white);
+      color: var(--text);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: color 0.2s;
+      font-size: 0.9rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 50px;
+      transition: background 0.2s, transform 0.2s;
     }
 
-    .nav-links a:hover { color: var(--gold-bright); }
-
-    .nav-cta {
-      display: flex;
-      gap: 0.5rem;
+    .nav-links a:hover {
+      background: var(--gold-bright);
+      transform: scale(1.08) rotate(-2deg);
     }
 
     .btn {
@@ -111,55 +134,57 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.6rem 1.25rem;
+      padding: 0.65rem 1.4rem;
       border-radius: 50px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+      font-family: 'Fredoka', sans-serif;
       text-decoration: none;
-      text-transform: uppercase;
       letter-spacing: 0.5px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.15s;
       cursor: pointer;
-      border: none;
+      border: 3px solid var(--text);
       white-space: nowrap;
+      box-shadow: var(--shadow-sm);
     }
 
     .btn:hover {
-      transform: translateY(-2px) scale(1.03);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--text);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      color: var(--black);
-      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
-    }
-
-    .btn-gold:hover {
-      box-shadow: 0 6px 30px rgba(212, 175, 55, 0.6);
+      background: linear-gradient(135deg, var(--gold-bright), var(--orange));
+      color: var(--text);
     }
 
     .btn-outline {
-      background: transparent;
-      color: var(--gold-bright);
-      border: 2px solid var(--gold);
+      background: var(--white);
+      color: var(--text);
     }
 
-    .btn-outline:hover {
-      background: rgba(212, 175, 55, 0.15);
+    .btn-outline:hover { background: var(--sky); }
+
+    .btn-pink {
+      background: var(--pink);
+      color: var(--white);
     }
 
     .btn-big {
       padding: 1rem 2rem;
-      font-size: 1rem;
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Bangers', cursive;
       letter-spacing: 2px;
-      font-size: 1.25rem;
+      font-size: 1.4rem;
     }
 
-    /* HERO */
     .hero {
       position: relative;
-      margin-top: 64px;
+      margin-top: 72px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -171,6 +196,8 @@
       width: 1500px;
       max-width: 100%;
       line-height: 0;
+      border-bottom: 5px solid var(--text);
+      box-shadow: 0 8px 0 var(--green);
     }
 
     .hero-banner {
@@ -181,22 +208,12 @@
       display: block;
     }
 
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent 60%,
-        rgba(10, 10, 10, 0.5) 90%,
-        var(--black) 100%
-      );
-      pointer-events: none;
-    }
+    .hero-overlay { display: none; }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      padding: 2rem 1.5rem 3rem;
+      padding: 2.5rem 1.5rem 3rem;
       width: 100%;
       max-width: 1100px;
     }
@@ -205,46 +222,43 @@
       display: inline-block;
       background: var(--red);
       color: white;
-      padding: 0.35rem 1rem;
+      padding: 0.4rem 1.2rem;
       border-radius: 50px;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
+      border: 3px solid var(--text);
+      box-shadow: var(--shadow-sm);
       margin-bottom: 1rem;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+      animation: bounce 1.5s ease-in-out infinite;
     }
 
     .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 10vw, 6rem);
+      font-family: 'Bangers', cursive;
+      font-size: clamp(3.5rem, 12vw, 7rem);
       letter-spacing: 4px;
       line-height: 0.95;
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-shadow: none;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+      color: var(--orange);
+      -webkit-text-stroke: 2px var(--text);
+      text-shadow: 5px 5px 0 var(--gold), 7px 7px 0 var(--green);
+      animation: wiggle 4s ease-in-out infinite;
     }
 
     .hero-sub {
-      font-size: clamp(1rem, 3vw, 1.35rem);
-      color: #ccc;
-      max-width: 600px;
-      margin: 1rem auto 1.5rem;
-      line-height: 1.6;
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      color: var(--text);
+      max-width: 620px;
+      margin: 1.25rem auto 1.5rem;
+      line-height: 1.7;
+      font-weight: 500;
     }
 
     .hero-sub em {
-      color: var(--gold-bright);
+      color: var(--purple);
       font-style: normal;
       font-weight: 700;
+      background: var(--gold-bright);
+      padding: 0 0.3rem;
+      border-radius: 4px;
     }
 
     .hero-buttons {
@@ -255,65 +269,85 @@
       margin-bottom: 1.5rem;
     }
 
-    /* CA BOX */
     .ca-box {
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      background: rgba(212, 175, 55, 0.1);
-      border: 2px dashed var(--gold);
-      border-radius: 12px;
-      padding: 0.75rem 1.25rem;
+      background: var(--bg-green);
+      border: 3px dashed var(--green-dark);
+      border-radius: 16px;
+      padding: 0.85rem 1.5rem;
       font-family: monospace;
-      font-size: 0.9rem;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
     }
 
-    .ca-box:hover { background: rgba(212, 175, 55, 0.2); }
+    .ca-box:hover {
+      transform: rotate(-1deg) scale(1.03);
+      background: var(--green);
+      color: white;
+    }
+
+    .ca-box:hover .ca-label,
+    .ca-box:hover .ca-value { color: white; }
 
     .ca-label {
-      color: var(--gold);
+      color: var(--green-dark);
       font-weight: 700;
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
     }
 
-    .ca-value { color: var(--gold-bright); word-break: break-all; }
+    .ca-value { color: var(--text); word-break: break-all; }
 
     .copy-hint {
-      font-size: 0.7rem;
-      color: #888;
+      font-size: 0.8rem;
+      color: #666;
       margin-top: 0.5rem;
     }
 
-    /* SECTIONS */
     section {
       position: relative;
       z-index: 1;
-      padding: 5rem 1.5rem;
+      padding: 4rem 1.5rem;
       max-width: 1100px;
       margin: 0 auto;
     }
 
+    section:nth-of-type(odd) {
+      background: var(--bg-green);
+      max-width: 100%;
+      border-top: 4px dashed var(--green);
+      border-bottom: 4px dashed var(--green);
+    }
+
+    section:nth-of-type(odd) > * {
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
     .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2.5rem, 7vw, 4rem);
       letter-spacing: 3px;
-      color: var(--gold-bright);
+      color: var(--orange);
+      -webkit-text-stroke: 1.5px var(--text);
       text-align: center;
       margin-bottom: 0.5rem;
     }
 
     .section-subtitle {
       text-align: center;
-      color: #888;
-      margin-bottom: 3rem;
-      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+      font-weight: 500;
     }
 
-    /* ABOUT */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -323,19 +357,23 @@
 
     .about-img {
       width: 100%;
-      border-radius: 16px;
-      border: 3px solid var(--gold);
-      box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+      border-radius: 20px;
+      border: 4px solid var(--text);
+      box-shadow: var(--shadow);
+      transform: rotate(-2deg);
+      transition: transform 0.3s;
     }
+
+    .about-img:hover { transform: rotate(2deg) scale(1.02); }
 
     .about-text p {
       line-height: 1.8;
-      color: #ccc;
+      color: var(--text);
       margin-bottom: 1rem;
       font-size: 1.05rem;
     }
 
-    .about-text strong { color: var(--gold-bright); }
+    .about-text strong { color: var(--orange); }
 
     .stat-row {
       display: grid;
@@ -345,17 +383,25 @@
     }
 
     .stat-card {
-      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(10,10,10,0.8));
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 12px;
+      background: var(--white);
+      border: 3px solid var(--text);
+      border-radius: 16px;
       padding: 1.25rem;
       text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
     }
 
+    .stat-card:hover { transform: translateY(-6px) rotate(2deg); }
+
+    .stat-card:nth-child(1) { background: #fff3cd; }
+    .stat-card:nth-child(2) { background: #d4edda; }
+    .stat-card:nth-child(3) { background: #cce5ff; }
+
     .stat-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.5rem;
-      color: var(--gold-bright);
+      font-family: 'Bangers', cursive;
+      font-size: 3rem;
+      color: var(--orange);
       line-height: 1;
     }
 
@@ -363,11 +409,11 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #888;
+      color: #666;
       margin-top: 0.25rem;
+      font-weight: 600;
     }
 
-    /* HOW TO BUY */
     .steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -375,47 +421,46 @@
     }
 
     .step {
-      background: #111;
-      border: 1px solid #222;
-      border-radius: 16px;
+      background: var(--white);
+      border: 3px solid var(--text);
+      border-radius: 20px;
       padding: 2rem 1.5rem;
       text-align: center;
-      position: relative;
-      transition: border-color 0.2s, transform 0.2s;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
     }
 
     .step:hover {
-      border-color: var(--gold);
-      transform: translateY(-4px);
+      transform: translateY(-6px) rotate(-1deg);
     }
 
+    .step:nth-child(1) { background: #fff9e6; }
+    .step:nth-child(2) { background: #e0f7fa; }
+    .step:nth-child(3) { background: #fce4ec; }
+    .step:nth-child(4) { background: #e8f5e9; }
+
     .step-num {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Bangers', cursive;
       font-size: 3rem;
-      color: var(--gold);
-      opacity: 0.4;
+      color: var(--pink);
       line-height: 1;
       margin-bottom: 0.5rem;
     }
 
-    .step-emoji { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .step-emoji { font-size: 3rem; margin-bottom: 0.75rem; }
 
     .step h3 {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Bangers', cursive;
       font-size: 1.5rem;
       letter-spacing: 1px;
-      color: var(--gold-bright);
+      color: var(--text);
       margin-bottom: 0.5rem;
     }
 
-    .step p { color: #aaa; font-size: 0.9rem; line-height: 1.6; }
+    .step p { color: #444; font-size: 0.95rem; line-height: 1.6; }
 
-    .buy-cta {
-      text-align: center;
-      margin-top: 3rem;
-    }
+    .buy-cta { text-align: center; margin-top: 3rem; }
 
-    /* TOKENOMICS */
     .tokenomics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -423,22 +468,30 @@
     }
 
     .token-card {
-      background: linear-gradient(160deg, #1a1a1a, #0d0d0d);
-      border: 2px solid #2a2a2a;
-      border-radius: 16px;
+      background: var(--white);
+      border: 3px solid var(--text);
+      border-radius: 20px;
       padding: 2rem 1.5rem;
       text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
     }
+
+    .token-card:hover { transform: scale(1.05) rotate(1deg); }
 
     .token-card.highlight {
+      background: linear-gradient(135deg, #fff3cd, #ffe082);
       border-color: var(--gold);
-      background: linear-gradient(160deg, rgba(212,175,55,0.12), #0d0d0d);
     }
 
+    .token-card:nth-child(2) { background: #e8f5e9; }
+    .token-card:nth-child(3) { background: #e3f2fd; }
+    .token-card:nth-child(4) { background: #fce4ec; }
+
     .token-pct {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3.5rem;
-      color: var(--gold-bright);
+      font-family: 'Bangers', cursive;
+      font-size: 4rem;
+      color: var(--orange);
       line-height: 1;
     }
 
@@ -448,24 +501,25 @@
       letter-spacing: 1px;
       font-size: 0.85rem;
       margin: 0.5rem 0;
-      color: var(--white);
+      color: var(--text);
     }
 
-    .token-desc { color: #777; font-size: 0.8rem; line-height: 1.5; }
+    .token-desc { color: #555; font-size: 0.85rem; line-height: 1.5; }
 
     .pie-funny {
       text-align: center;
       margin-top: 2rem;
-      padding: 1.5rem;
-      background: rgba(196, 30, 58, 0.1);
-      border: 1px dashed var(--red);
-      border-radius: 12px;
-      color: #ccc;
-      font-size: 0.95rem;
-      line-height: 1.7;
+      padding: 1.5rem 2rem;
+      background: var(--white);
+      border: 3px solid var(--text);
+      border-radius: 20px;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.8;
+      box-shadow: var(--shadow);
+      transform: rotate(-0.5deg);
     }
 
-    /* SOCIAL */
     .social-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -484,61 +538,73 @@
       align-items: center;
       gap: 1rem;
       padding: 1.25rem 1.5rem;
-      background: #111;
-      border: 1px solid #222;
-      border-radius: 12px;
+      background: var(--white);
+      border: 3px solid var(--text);
+      border-radius: 16px;
       text-decoration: none;
-      color: var(--white);
-      transition: border-color 0.2s, transform 0.2s;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
     }
 
     .social-link:hover {
-      border-color: var(--gold);
-      transform: translateX(4px);
+      transform: translateX(6px);
+      background: var(--gold-bright);
     }
 
-    .social-icon { font-size: 2rem; }
+    .social-icon { font-size: 2.5rem; }
 
     .social-info h4 {
       font-weight: 700;
       margin-bottom: 0.2rem;
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
     }
 
-    .social-info p { color: #888; font-size: 0.85rem; }
+    .social-info p { color: #555; font-size: 0.85rem; }
 
     .tweet-embed {
-      background: #111;
-      border: 1px solid #222;
-      border-radius: 16px;
+      background: var(--white);
+      border: 3px solid var(--text);
+      border-radius: 20px;
       padding: 1.5rem;
       display: flex;
       justify-content: center;
       min-height: 300px;
+      box-shadow: var(--shadow);
     }
 
     .tweet-embed blockquote { margin: 0 auto; }
 
-    /* MARQUEE */
     .marquee-wrap {
-      background: var(--gold);
-      color: var(--black);
-      padding: 0.6rem 0;
+      background: linear-gradient(90deg, var(--gold-bright), var(--pink), var(--sky), var(--green), var(--gold-bright));
+      background-size: 200% 100%;
+      animation: rainbow 4s linear infinite;
+      color: var(--text);
+      padding: 0.75rem 0;
       overflow: hidden;
-      border-top: 2px solid var(--gold-dark);
-      border-bottom: 2px solid var(--gold-dark);
+      border-top: 4px solid var(--text);
+      border-bottom: 4px solid var(--text);
+    }
+
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
     }
 
     .marquee {
       display: flex;
-      animation: marquee 20s linear infinite;
+      animation: marquee 18s linear infinite;
       white-space: nowrap;
     }
 
     .marquee span {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
+      font-family: 'Bangers', cursive;
+      font-size: 1.3rem;
       letter-spacing: 2px;
       padding: 0 2rem;
+      -webkit-text-stroke: 0.5px var(--text);
     }
 
     @keyframes marquee {
@@ -546,36 +612,38 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* FOOTER */
     footer {
       text-align: center;
       padding: 3rem 1.5rem;
-      border-top: 1px solid #222;
-      color: #555;
-      font-size: 0.8rem;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.85rem;
       line-height: 1.8;
     }
 
-    footer strong { color: var(--gold); }
+    footer strong { color: var(--gold-bright); }
+
+    footer a { color: var(--sky); }
 
     .disclaimer {
       max-width: 600px;
       margin: 1rem auto 0;
-      font-size: 0.7rem;
-      color: #444;
+      font-size: 0.75rem;
+      color: #aaa;
     }
 
-    /* TOAST */
     .toast {
       position: fixed;
       bottom: 2rem;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: var(--gold);
-      color: var(--black);
-      padding: 0.75rem 1.5rem;
+      background: var(--green);
+      color: white;
+      padding: 0.85rem 1.75rem;
       border-radius: 50px;
       font-weight: 700;
+      border: 3px solid var(--text);
+      box-shadow: var(--shadow);
       z-index: 9999;
       transition: transform 0.3s;
       pointer-events: none;
@@ -583,12 +651,10 @@
 
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    /* RESPONSIVE */
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .about-grid, .social-grid { grid-template-columns: 1fr; }
       .stat-row { grid-template-columns: 1fr; }
-      .hero-content { margin-top: 0; }
     }
   </style>
 </head>
@@ -613,7 +679,7 @@
       <li><a href="#social">Social</a></li>
     </ul>
     <div class="nav-cta">
-      <a href="https://pump.fun/coin/bullandpump" target="_blank" rel="noopener" class="btn btn-gold">Buy Now</a>
+      <a href="https://pump.fun/coin/hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump" target="_blank" rel="noopener" class="btn btn-gold">Buy Now</a>
     </div>
   </nav>
 
@@ -630,13 +696,13 @@
         No tactics. No defense. Just horns, goals, and pure pump energy. 🐂⚽
       </p>
       <div class="hero-buttons">
-        <a href="https://pump.fun/coin/bullandpump" target="_blank" rel="noopener" class="btn btn-gold btn-big">🚀 Buy Now</a>
-        <a href="https://dexscreener.com/solana/bullandpump" target="_blank" rel="noopener" class="btn btn-outline btn-big">📈 Dexscreener</a>
-        <a href="https://x.com/HaalandBull" target="_blank" rel="noopener" class="btn btn-outline btn-big">🐦 Twitter</a>
+        <a href="https://pump.fun/coin/hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump" target="_blank" rel="noopener" class="btn btn-gold btn-big">🚀 Buy Now</a>
+        <a href="https://dexscreener.com/solana/hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump" target="_blank" rel="noopener" class="btn btn-outline btn-big">📈 Dexscreener</a>
+        <a href="https://x.com/vullands" target="_blank" rel="noopener" class="btn btn-pink btn-big">🐦 Twitter</a>
       </div>
       <div class="ca-box" id="caBox" title="Click to copy">
         <span class="ca-label">CA</span>
-        <span class="ca-value" id="caValue">bullandpump</span>
+        <span class="ca-value" id="caValue">hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump</span>
         <span>📋</span>
       </div>
       <p class="copy-hint">click to copy contract address</p>
@@ -667,7 +733,7 @@
         </p>
         <p>
           We're not building a protocol. We're building a <strong>movement</strong> of bulls who watch football,
-          miss sitters, and still believe. The CA is <strong>bullandpump</strong> because subtlety died
+          miss sitters, and still believe. The CA is <strong>hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump</strong> because subtlety died
           when Haaland put horns on his head.
         </p>
         <div class="stat-row">
@@ -708,7 +774,7 @@
         <div class="step-num">03</div>
         <div class="step-emoji">📋</div>
         <h3>Copy the CA</h3>
-        <p>Copy <strong>bullandpump</strong> from above. Triple check it. Paste it like you're pasting a through ball.</p>
+        <p>Copy <strong>hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump</strong> from above. Triple check it. Paste it like you're pasting a through ball.</p>
       </div>
       <div class="step">
         <div class="step-num">04</div>
@@ -718,9 +784,9 @@
       </div>
     </div>
     <div class="buy-cta">
-      <a href="https://pump.fun/coin/bullandpump" target="_blank" rel="noopener" class="btn btn-gold btn-big">🐂 Buy BULL AND PUMP Now</a>
+      <a href="https://pump.fun/coin/hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump" target="_blank" rel="noopener" class="btn btn-gold btn-big">🐂 Buy BULL AND PUMP Now</a>
       <br><br>
-      <a href="https://dexscreener.com/solana/bullandpump" target="_blank" rel="noopener" class="btn btn-outline">📊 View Chart on Dexscreener</a>
+      <a href="https://dexscreener.com/solana/hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump" target="_blank" rel="noopener" class="btn btn-outline">📊 View Chart on Dexscreener</a>
     </div>
   </section>
 
@@ -761,21 +827,21 @@
     <p class="section-subtitle">Follow the bull. Embed the prophecy. Row with the community.</p>
     <div class="social-grid">
       <div class="social-links">
-        <a href="https://x.com/HaalandBull" target="_blank" rel="noopener" class="social-link">
+        <a href="https://x.com/vullands" target="_blank" rel="noopener" class="social-link">
           <span class="social-icon">🐦</span>
           <div class="social-info">
-            <h4>@HaalandBull</h4>
-            <p>Official Bull Haaland Twitter — rowing updates & horn alerts</p>
+            <h4>@vullands</h4>
+            <p>Official Viking Bull Twitter — follow @vullands for rowing updates 🚣</p>
           </div>
         </a>
-        <a href="https://pump.fun/coin/bullandpump" target="_blank" rel="noopener" class="social-link">
+        <a href="https://pump.fun/coin/hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump" target="_blank" rel="noopener" class="social-link">
           <span class="social-icon">🚀</span>
           <div class="social-info">
             <h4>Buy on Pump.fun</h4>
             <p>Swap SOL for BULL AND PUMP instantly</p>
           </div>
         </a>
-        <a href="https://dexscreener.com/solana/bullandpump" target="_blank" rel="noopener" class="social-link">
+        <a href="https://dexscreener.com/solana/hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump" target="_blank" rel="noopener" class="social-link">
           <span class="social-icon">📈</span>
           <div class="social-info">
             <h4>Dexscreener Chart</h4>
@@ -791,7 +857,7 @@
         </a>
       </div>
       <div class="tweet-embed">
-        <blockquote class="twitter-tweet" data-theme="dark">
+        <blockquote class="twitter-tweet" data-theme="light">
           <p lang="en" dir="ltr">
             Rowing into the next round 🚣
             <a href="https://twitter.com/hashtag/FIFAWorldCup?src=hash&amp;ref_src=twsrc%5Etfw">#FIFAWorldCup</a>
@@ -806,7 +872,7 @@
 
   <footer>
     <p><strong>BULL AND PUMP</strong> 🐂⚽ — Rowing into the next round since June 2026</p>
-    <p>CA: <strong>bullandpump</strong> · Twitter: <a href="https://x.com/HaalandBull" style="color:var(--gold)">@HaalandBull</a></p>
+    <p>CA: <strong>hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump</strong> · Twitter: <a href="https://x.com/vullands" style="color:var(--gold)">@vullands</a></p>
     <p class="disclaimer">
       *Not actually FIFA approved. This is a memecoin. You can lose money faster than Haaland scores hat-tricks.
       Do your own research. We're just bulls with horns and dreams. NFA. DYOR. ROW. 🚣
@@ -819,7 +885,7 @@
   <script>
     const caBox = document.getElementById('caBox');
     const toast = document.getElementById('toast');
-    const CA = 'bullandpump';
+    const CA = 'hZ5KWowmySGbKVuGDhRTsPPrYCRfzk7BxLKwpg7pump';
 
     caBox.addEventListener('click', async () => {
       try {
@@ -847,7 +913,7 @@
         document.body.style.animation = 'none';
         const horns = document.createElement('div');
         horns.innerHTML = '🐂🐂🐂 ROW ROW ROW 🚣🚣🚣';
-        horns.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2rem;font-family:Bebas Neue,sans-serif;color:#f5d76e;z-index:99999;animation:fadeOut 2s forwards;text-align:center;';
+        horns.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2.5rem;font-family:Bangers,cursive;color:#ff6b35;-webkit-text-stroke:1px #1a1a2e;z-index:99999;animation:fadeOut 2s forwards;text-align:center;';
         document.body.appendChild(horns);
         setTimeout(() => horns.remove(), 2000);
       }
